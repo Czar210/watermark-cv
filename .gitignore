@@ -1,0 +1,22 @@
+# fotos de estudo e saídas ficam só na máquina
+data/
+outputs/
+
+# nenhuma imagem entra no git, em nenhuma pasta
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+*.tif
+*.tiff
+*.heic
+*.avif
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

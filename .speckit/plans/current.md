@@ -1,7 +1,7 @@
 ---
 dono: César
 atualizado: 2026-09-14
-status: rascunho
+status: entregue
 ---
 
 # Plano de estudo: watermark-cv
@@ -173,16 +173,36 @@ outputs/   fora do git
 3. `git ls-files` sem nenhuma extensão de imagem, conferido antes de cada push.
 4. Nenhum pacote de modelo generativo no `requirements.txt`.
 
+## Resultado (14/09/2026)
+
+Leitura completa em `relatorios/README.md`. Desvios do plano registrados em
+`tracking/decisions.md`.
+
+| Fase | Aceite | Evidência |
+|---|---|---|
+| F0 | cumprido: ida e volta com ΔE2000 médio < 1 para alfa ≤ 0,6; máscara idêntica | `tests/test_synth.py` |
+| F1 | cumprido: métrica testada; baselines medidos (nada 0,1 a 0,9%, média da borda 8,9 a 11,7%) | `tests/test_metrics.py`, `relatorios/f4.md` |
+| F2 | cumprido: IoU medido (top hat 0,57 a 0,76, floresta 0,46 a 0,63) e controles negativos registrados | `relatorios/f4.md`, `relatorios/README.md` |
+| F3 | cumprido: cada método bate os dois baselines na faixa de alfa em que se aplica | `relatorios/f4.md` |
+| F4 | cumprido: um comando; duas rodadas com semente 0 deram o mesmo SHA-256 nos dois CSVs | `relatorios/f4.md` |
+| F5 | cumprido com ressalva: erro médio de 13,4 pontos contra 32,1 da constante, mas intervalo de 90% de ± 29,8 | `relatorios/f5.md` |
+| F6 | cumprido | `relatorios/f6.md` |
+
+Critérios do estudo: 16 testes verdes; tabela da F4 reproduzível; `git ls-files` sem imagem,
+conferido antes do commit; nenhum pacote generativo no `requirements.txt`.
+
 ## Bloqueadores conhecidos
 
-Nenhum. Risco já visível: as fotos reais são JPEG, e o artefato de bloco 8×8 em volta da
-marca do pudim limita o quanto a inversão alfa consegue recuperar ali.
+Nenhum. O risco do JPEG se confirmou: com qualidade 90 a inversão cai de 99,0% para 37,8%
+de acerto, e no pudim real a marca continuou visível.
 
 ## Perguntas abertas
 
 1. Licença do código. Até decidir, todos os direitos reservados.
 2. Limiares de ΔE2000 (1, 2 e 5) seguem uso comum; conferir a referência antes de citar em
    texto formal.
+3. Pôr `*.egg-info/` no `.gitignore` (o `pip install -e` gera essa pasta). Mudar o
+   `.gitignore` é A2; até lá ela fica fora dos commits por `git add` explícito.
 
 ## Referências
 

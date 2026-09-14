@@ -27,16 +27,20 @@ Mudança de stack = ADR + Aval total (A2).
 
 ## 3. Como rodar
 
-Vale a partir da F0. No M0 o repo só tem documentação e ainda não existe `requirements.txt`.
-
 ```
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pytest
+python scripts/f4_grid.py        # grade sintética: relatorios/f4.md
+python scripts/f5_calibrate.py   # depois da F4: relatorios/f5.md
+python scripts/f6_robust.py      # relatorios/f6.md
+python scripts/run_real.py       # fotos de data/raw/, saída só em outputs/real/
 ```
 
-Fotos de estudo moram em `data/raw/`, que fica fora do git.
+Fotos de estudo moram em `data/raw/`, que fica fora do git. A grade da F4 roda duas vezes
+com a mesma semente e dá o mesmo hash nos CSVs; toda mudança em `restore.py` ou `detect.py`
+invalida os relatórios e pede rodar F4, F5 e F6 de novo.
 
 ## 4. Regras duras do projeto
 

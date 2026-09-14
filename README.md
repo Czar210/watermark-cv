@@ -50,10 +50,28 @@ Três perguntas, nesta ordem:
 Ferramentas: OpenCV, NumPy e scikit-image. Uma fase opcional usa aprendizado de máquina
 clássico com scikit-learn. Nada de difusão, GAN ou rede que gera pixel.
 
+## Como rodar
+
+Python 3.12. No Windows:
+
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest
+python scripts/f4_grid.py        # F2, F3 e F4: a grade sintética inteira
+python scripts/f5_calibrate.py   # F5: modelo que prevê o % de acerto (depois da F4)
+python scripts/f6_robust.py      # F6: marca fixa contra marca perturbada
+```
+
+Os relatórios saem em `relatorios/`, só com números, e entram no git. Imagens e CSVs brutos
+saem em `outputs/`, fora do git. `scripts/run_real.py` roda nas suas próprias fotos em
+`data/raw/` e grava tudo em `outputs/real/`, que nunca sai da máquina.
+
 ## Estado
 
-Fundação documental (M0). Ainda não há código. O plano completo, com fases, critérios de
-aceite e referências, está em [.speckit/plans/current.md](.speckit/plans/current.md).
+Fases F0 a F6 implementadas. Resultados e leitura em [relatorios/](relatorios/). O plano,
+com critérios de aceite e referências, está em [.speckit/plans/current.md](.speckit/plans/current.md).
 
 ## Licença
 

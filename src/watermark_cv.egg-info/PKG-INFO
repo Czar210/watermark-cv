@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: watermark-cv
+Version: 0.1.0
+Summary: Estudo de detecção e remoção de marca d'água com visão computacional clássica. Uso exclusivamente educacional.
+Requires-Python: >=3.12

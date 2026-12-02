@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+src/watermark_cv/__init__.py
+src/watermark_cv/detect.py
+src/watermark_cv/metrics.py
+src/watermark_cv/restore.py
+src/watermark_cv/synth.py
+src/watermark_cv.egg-info/PKG-INFO
+src/watermark_cv.egg-info/SOURCES.txt
+src/watermark_cv.egg-info/dependency_links.txt
+src/watermark_cv.egg-info/top_level.txt
